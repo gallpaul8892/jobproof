@@ -54,7 +54,7 @@ jobs:
           case "$ENVIRONMENT" in dev|prod) ;; *) echo "::error::environment must be dev or prod"; exit 1 ;; esac
           [[ "$ACCOUNT_ID" =~ ^[0-9]{12}$ ]] || { echo "::error::the AWS account id variable must be 12 digits"; exit 1; }
           [[ "$VERSION" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::version must be the full 40 character commit SHA (lower case)"; exit 1; }
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ inputs.environment == 'prod' && vars.AWS_PROD_ACCOUNT_ID || vars.AWS_DEV_ACCOUNT_ID }}:role/jobproof-github-deploy
           role-session-name: rollback

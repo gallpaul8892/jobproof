@@ -74,7 +74,7 @@ jobs:
             || printf '%s' "$USER_FULL_NAME" | LC_ALL=C grep -q '[[:cntrl:]]'; then
             echo "::error::the full name must be 1 to 100 characters with no control characters"; exit 1
           fi
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ inputs.environment == 'prod' && vars.AWS_PROD_ACCOUNT_ID || vars.AWS_DEV_ACCOUNT_ID }}:role/jobproof-github-deploy
           role-session-name: create-user
